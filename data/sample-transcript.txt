@@ -1,0 +1,27 @@
+Account: Northstar Logistics
+Call type: AI workflow discovery
+Date: 2026-06-12
+
+Riley: Thanks for making time. I heard from Maya that your dispatch team is buried in customer emails and exception updates. What is the main workflow you want to change?
+
+Dana, VP Operations: The big issue is status visibility. We have six coordinators copying data from emails into the TMS and then manually updating customers. It is slow, and when a load is late everyone is guessing.
+
+Owen, Director of IT: We also have a data access concern. The TMS has an API, but it is not well documented. Security will want to review anything that touches customer shipment data.
+
+Riley: So the business outcome is fewer manual updates, faster exception handling, and a clear audit trail for customer communication. Is that right?
+
+Dana: Yes. If we can reduce manual customer updates by 30 percent this quarter, I can justify expanding it.
+
+Riley: Decision for today: we should start with one lane, inbound customer status requests, and prove the workflow before automating every exception type.
+
+Owen: Agreed. Keep the first pass read-only against the TMS until security signs off.
+
+Maya, Account Executive: I will send the security questionnaire and introduce Riley to Priya from customer support.
+
+Riley: I will draft a one-page pilot scope by Friday with the read-only architecture, workflow map, and success metrics.
+
+Dana: Please include the 30 percent reduction target and note that the pilot owner on our side is Priya.
+
+Owen: Risk is the API documentation. If the TMS vendor is slow, we may need a CSV export for the first proof.
+
+Riley: Next step: Maya sends the security questionnaire today, I send pilot scope by Friday, and Dana confirms Priya as pilot owner before our next call.

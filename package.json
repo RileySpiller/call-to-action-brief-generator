@@ -1,0 +1,25 @@
+{
+  "name": "call-to-action-brief-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A deterministic applied AI proof app that turns sales and discovery call transcripts into action briefs, owner routing, CRM notes, and email drafts.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "brief": "node scripts/generate-brief.mjs data/sample-transcript.txt",
+    "brief:file": "node scripts/generate-brief.mjs",
+    "classify": "node scripts/generate-brief.mjs data/sample-transcript.txt",
+    "classify:file": "node scripts/generate-brief.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "forward-deployed-engineering",
+    "applied-ai",
+    "sales-engineering",
+    "customer-discovery",
+    "crm-automation",
+    "workflow-automation"
+  ],
+  "author": "Riley Spiller",
+  "license": "MIT"
+}

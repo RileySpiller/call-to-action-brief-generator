@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A deterministic applied AI proof app that turns client call transcripts into decisions, risks, next steps, CRM notes, and email drafts."
+    />
+    <title>Call To Action Brief Generator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail" aria-label="Project summary">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">CTA</div>
+          <div>
+            <p class="eyebrow">Applied AI Proof</p>
+            <h1>Call To Action Brief Generator</h1>
+          </div>
+        </div>
+
+        <section class="status-card">
+          <p class="label">Workflow</p>
+          <ol>
+            <li>Paste transcript</li>
+            <li>Extract decisions and risks</li>
+            <li>Route owners and actions</li>
+            <li>Export CRM-ready notes</li>
+          </ol>
+        </section>
+
+        <nav class="rail-nav" aria-label="Page sections">
+          <a href="#input">Transcript</a>
+          <a href="#brief">Brief</a>
+          <a href="#routing">Routing</a>
+          <a href="#exports">Exports</a>
+        </nav>
+
+        <section class="proof-card">
+          <p class="label">Hiring Signal</p>
+          <p>
+            A small, real customer-facing AI workflow: discovery input to actionable implementation packet,
+            with no paid API dependency.
+          </p>
+        </section>
+      </aside>
+
+      <main>
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Sales call to execution packet</p>
+            <h2>Turn messy discovery calls into clear next action.</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="loadSampleButton" class="button secondary" type="button">Load sample</button>
+            <button id="analyzeButton" class="button primary" type="button">Generate brief</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Brief metrics">
+          <article class="metric">
+            <span id="metricScore">0</span>
+            <p>brief score</p>
+          </article>
+          <article class="metric">
+            <span id="metricDecisions">0</span>
+            <p>decisions</p>
+          </article>
+          <article class="metric">
+            <span id="metricRisks">0</span>
+            <p>risks</p>
+          </article>
+          <article class="metric">
+            <span id="metricActions">0</span>
+            <p>actions</p>
+          </article>
+        </section>
+
+        <section class="work-grid">
+          <article class="panel input-panel" id="input">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Input</p>
+                <h2>Transcript</h2>
+              </div>
+              <select id="sampleSelect" aria-label="Choose sample transcript"></select>
+            </div>
+            <label class="field">
+              <span>Account</span>
+              <input id="accountInput" autocomplete="off" placeholder="Northstar Logistics" />
+            </label>
+            <label class="field">
+              <span>Call type</span>
+              <input id="callTypeInput" autocomplete="off" placeholder="AI workflow discovery" />
+            </label>
+            <label class="field transcript-field">
+              <span>Call transcript</span>
+              <textarea id="transcriptInput" rows="19" spellcheck="true"></textarea>
+            </label>
+          </article>
+
+          <article class="panel" id="brief">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Agent Read</p>
+                <h2>Action brief</h2>
+              </div>
+              <span class="score-pill" id="scorePill">0/100</span>
+            </div>
+
+            <div class="brief-summary" id="briefSummary"></div>
+
+            <div class="split-list">
+              <section>
+                <h3>Decisions</h3>
+                <div id="decisionList" class="card-list"></div>
+              </section>
+              <section>
+                <h3>Risks</h3>
+                <div id="riskList" class="card-list"></div>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="routing">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Execution</p>
+              <h2>Owner and action routing</h2>
+            </div>
+          </div>
+          <div id="routeBoard" class="route-board"></div>
+        </section>
+
+        <section class="work-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">CRM</p>
+                <h2>CRM-ready notes</h2>
+              </div>
+              <button id="copyCrmButton" class="button secondary small" type="button">Copy</button>
+            </div>
+            <pre id="crmNotes" class="output-box"></pre>
+          </article>
+
+          <article class="panel" id="exports">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Drafts</p>
+                <h2>Email and export packet</h2>
+              </div>
+              <div class="button-row">
+                <button id="copyMarkdownButton" class="button secondary small" type="button">Markdown</button>
+                <button id="copyJsonButton" class="button secondary small" type="button">JSON</button>
+                <button id="copyCsvButton" class="button secondary small" type="button">CSV</button>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Email drafts">
+              <button class="tab active" data-draft="client" type="button">Client</button>
+              <button class="tab" data-draft="internal" type="button">Internal</button>
+            </div>
+            <pre id="emailDraft" class="output-box tall"></pre>
+            <textarea id="exportOutput" class="export-output" readonly aria-label="Export output"></textarea>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
